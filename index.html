@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OWNWAY</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: aquamarine;
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 4rem;
+      letter-spacing: 8px;
+      color: #0a3d3a;
+      margin-bottom: 60px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .btn {
+      padding: 30px 40px;
+      font-size: 1.8rem;
+      font-family: inherit;
+      border: 3px solid #0a3d3a;
+      border-radius: 12px;
+      background-color: #ffffff;
+      color: #0a3d3a;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.2s, color 0.2s;
+      box-shadow: 4px 4px 0 #0a3d3a;
+    }
+
+    .btn:hover {
+      background-color: #0a3d3a;
+      color: aquamarine;
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 #0a3d3a;
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #0a3d3a;
+    }
+
+    /* Модальное окно с картинкой */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal img {
+      max-width: 90%;
+      max-height: 85vh;
+      border-radius: 8px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 3rem;
+      color: white;
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    .close-btn:hover {
+      color: aquamarine;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2.5rem;
+        letter-spacing: 4px;
+      }
+      .btn {
+        font-size: 1.4rem;
+        padding: 24px 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>OWNWAY</h1>
+
+  <div class="buttons">
+    <button class="btn" onclick="openModal('beach')">На пляж</button>
+    <button class="btn" onclick="openModal('cafe')">В кафе</button>
+  </div>
+
+  <!-- Окно для картинки -->
+  <div class="modal" id="modal">
+    <button class="close-btn" onclick="closeModal()">&times;</button>
+    <img id="modal-img" src="" alt="" />
+  </div>
+
+  <script>
+    const images = {
+      beach: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80",
+      cafe:  "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1200&q=80"
+    };
+
+    function openModal(type) {
+      const modal = document.getElementById('modal');
+      const img = document.getElementById('modal-img');
+      img.src = images[type];
+      img.alt = type === 'beach' ? 'Пляж' : 'Кафе на пляже';
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+    }
+
+    // Закрытие по клику на фон
+    document.getElementById('modal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    // Закрытие по клавише Esc
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+
+</body>
+</html>
